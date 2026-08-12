@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Minimal Voting dApp</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">⛓</span>
+      <span class="brand-name">Voting dApp</span>
+    </div>
+    <div id="network-badge" class="network-badge hidden"></div>
+  </header>
+
+  <main class="layout">
+    <section class="card" id="wallet-section">
+      <h2 class="card-title">Wallet</h2>
+
+      <div id="no-metamask" class="notice notice-error hidden">
+        MetaMask was not detected in this browser. Install the
+        <a href="https://metamask.io/" target="_blank" rel="noopener">MetaMask extension</a>
+        and reload the page to use this app.
+      </div>
+
+      <div id="wallet-disconnected" class="wallet-row">
+        <button id="connect-btn" class="btn btn-primary">Connect Wallet</button>
+        <span class="muted">No wallet connected</span>
+      </div>
+
+      <div id="wallet-connected" class="wallet-row hidden">
+        <div class="wallet-info">
+          <span class="label">Account</span>
+          <span id="account-address" class="value mono">—</span>
+        </div>
+        <div class="wallet-info">
+          <span class="label">Network</span>
+          <span id="network-name" class="value">—</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="info-section">
+      <div class="card-header-row">
+        <h2 class="card-title">Voting information</h2>
+        <button id="refresh-btn" class="btn btn-ghost" disabled>Refresh</button>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-item">
+          <span class="label">Contract address</span>
+          <span id="contract-address" class="value mono">—</span>
+        </div>
+        <div class="info-item">
+          <span class="label">Status</span>
+          <span id="voting-status" class="value">
+            <span id="status-dot" class="status-dot"></span>
+            <span id="status-text">Unknown</span>
+          </span>
+        </div>
+        <div class="info-item">
+          <span class="label">Total votes cast</span>
+          <span id="total-votes" class="value">—</span>
+        </div>
+      </div>
+
+      <div id="winner-box" class="winner-box hidden">
+        <span class="label">Winner</span>
+        <span id="winner-text" class="value">—</span>
+      </div>
+
+      <h3 class="subheading">Candidates</h3>
+      <div id="candidates-list" class="candidates-list">
+        <p class="muted">Connect your wallet to load candidates.</p>
+      </div>
+    </section>
+
+    <section class="card" id="vote-section">
+      <h2 class="card-title">Cast your vote</h2>
+
+      <form id="vote-form">
+        <div id="vote-options" class="vote-options">
+          <p class="muted">No candidates loaded yet.</p>
+        </div>
+        <button id="vote-btn" type="submit" class="btn btn-primary" disabled>Submit vote</button>
+      </form>
+
+      <div id="tx-panel" class="tx-panel hidden">
+        <div class="tx-row">
+          <span class="label">Transaction hash</span>
+          <a id="tx-hash-link" class="value mono" href="#" target="_blank" rel="noopener">—</a>
+        </div>
+        <div id="tx-status" class="tx-status">Waiting…</div>
+      </div>
+
+      <div id="vote-error" class="notice notice-error hidden"></div>
+      <div id="vote-success" class="notice notice-success hidden"></div>
+    </section>
+
+    <section class="card hidden" id="admin-section">
+      <h2 class="card-title">Administrator controls</h2>
+      <p class="muted">Visible only because this account is the contract admin.</p>
+
+      <div class="admin-block">
+        <h3 class="subheading">Add candidate</h3>
+        <p class="muted">Only possible before voting starts.</p>
+        <form id="add-candidate-form" class="inline-form">
+          <input id="new-candidate-name" type="text" placeholder="Candidate name" required />
+          <button type="submit" class="btn btn-secondary">Add</button>
+        </form>
+      </div>
+
+      <div class="admin-block">
+        <h3 class="subheading">Voting period</h3>
+        <p class="muted">Starting requires at least 2 candidates and can only be done once. Ending is final — voting cannot be restarted.</p>
+        <div class="admin-actions">
+          <button id="start-voting-btn" class="btn btn-secondary">Start voting</button>
+          <button id="end-voting-btn" class="btn btn-secondary">End voting</button>
+        </div>
+      </div>
+
+      <div id="admin-error" class="notice notice-error hidden"></div>
+      <div id="admin-success" class="notice notice-success hidden"></div>
+    </section>
+
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.2/ethers.umd.min.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
